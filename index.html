@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nausaad Broom Center</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#ece8de;
+overflow-x:hidden;
+}
+
+/* HEADER */
+
+header{
+background:#00752d;
+padding:18px 4%;
+position:sticky;
+top:0;
+z-index:999;
+border-bottom:3px solid #e7c200;
+}
+
+.logo{
+text-align:center;
+font-size:52px;
+font-weight:900;
+color:white;
+line-height:1.1;
+}
+
+.logo span{
+color:#ffd000;
+}
+
+/* MENU */
+
+.menu{
+display:flex;
+justify-content:center;
+gap:10px;
+margin-top:16px;
+flex-wrap:wrap;
+}
+
+.menu a{
+text-decoration:none;
+color:white;
+background:rgba(255,255,255,0.08);
+padding:12px 20px;
+border-radius:14px;
+font-weight:700;
+font-size:14px;
+transition:0.3s;
+}
+
+.menu a:hover{
+background:#ffd000;
+color:black;
+}
+
+/* HERO */
+
+.hero{
+background:
+linear-gradient(rgba(0,70,20,0.75),rgba(0,70,20,0.75)),
+url('banner.png');
+
+background-size:cover;
+background-position:center;
+padding:60px 5% 40px;
+text-align:center;
+color:white;
+}
+
+.hero h1{
+font-size:54px;
+line-height:1.1;
+font-weight:800;
+}
+
+.hero h1 span{
+color:#ffd000;
+}
+
+.hero p{
+margin-top:15px;
+font-size:18px;
+line-height:1.8;
+}
+
+.hero-btn{
+display:inline-flex;
+align-items:center;
+gap:12px;
+margin-top:25px;
+background:#ffd000;
+padding:16px 28px;
+border-radius:18px;
+font-size:18px;
+font-weight:800;
+color:black;
+text-decoration:none;
+}
+
+.hero-btn img{
+width:42px;
+height:42px;
+border-radius:50%;
+}
+
+/* PRODUCTS */
+
+.products{
+padding:30px 5%;
+}
+
+.title{
+text-align:center;
+font-size:40px;
+font-weight:800;
+color:#005d26;
+margin-bottom:25px;
+}
+
+.product-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+}
+
+.card{
+background:white;
+border-radius:22px;
+padding:18px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+cursor:pointer;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:contain;
+}
+
+.card h3{
+margin-top:10px;
+font-size:18px;
+color:#004d1f;
+}
+
+.price-row{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:10px;
+margin-top:10px;
+flex-wrap:wrap;
+}
+
+.price{
+font-size:28px;
+font-weight:800;
+color:#00752d;
+}
+
+.old{
+font-size:16px;
+color:#999;
+text-decoration:line-through;
+margin-left:6px;
+}
+
+.off{
+background:red;
+color:white;
+padding:6px 12px;
+border-radius:30px;
+font-weight:700;
+font-size:13px;
+}
+
+.order-btn{
+width:100%;
+margin-top:16px;
+border:none;
+background:#006b2c;
+color:white;
+padding:15px;
+border-radius:15px;
+font-size:18px;
+font-weight:800;
+cursor:pointer;
+}
+
+/* ABOUT */
+
+.about{
+padding:30px 5%;
+}
+
+.about-box{
+background:white;
+border-radius:24px;
+padding:20px;
+text-align:center;
+}
+
+.about-box img{
+width:100%;
+border-radius:20px;
+margin-bottom:18px;
+}
+
+.about-box h2{
+font-size:42px;
+font-weight:800;
+color:#005d26;
+margin-bottom:12px;
+}
+
+.about-box p{
+font-size:17px;
+line-height:1.9;
+color:#444;
+}
+
+/* FOOTER */
+
+footer{
+background:#006b2c;
+padding:40px 5%;
+text-align:center;
+color:white;
+margin-top:25px;
+}
+
+footer h2{
+font-size:42px;
+font-weight:800;
+margin-bottom:20px;
+}
+
+/* CONTACT */
+
+.contact-row{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:14px;
+flex-wrap:wrap;
+margin-bottom:16px;
+}
+
+.contact-box{
+display:flex;
+align-items:center;
+gap:10px;
+background:#0a7a35;
+padding:12px 18px;
+border-radius:14px;
+font-size:16px;
+font-weight:600;
+text-decoration:none;
+color:white;
+transition:.3s;
+}
+
+.contact-box:hover{
+background:#0f9440;
+}
+
+.contact-box img{
+width:28px;
+height:28px;
+object-fit:contain;
+}
+
+/* LOCATION */
+
+.location-row{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:14px;
+flex-wrap:wrap;
+margin-top:12px;
+}
+
+.location-box{
+display:flex;
+align-items:center;
+gap:8px;
+background:#0a7a35;
+padding:10px 16px;
+border-radius:12px;
+color:white;
+font-size:15px;
+font-weight:600;
+text-decoration:none;
+transition:.3s;
+}
+
+.location-box:hover{
+background:#0f9440;
+}
+
+.location-box img{
+width:24px;
+height:24px;
+object-fit:contain;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+.logo{
+font-size:38px;
+}
+
+.hero h1{
+font-size:38px;
+}
+
+.title{
+font-size:34px;
+}
+
+.about-box h2{
+font-size:34px;
+}
+
+footer h2{
+font-size:32px;
+}
+
+.card img{
+height:160px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="logo">
+<span>Nausaad</span> Broom Center
+</div>
+
+<div class="menu">
+<a href="#">HOME</a>
+<a href="#products">PRODUCTS</a>
+<a href="#about">ABOUT</a>
+<a href="#contact">CONTACT</a>
+</div>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>
+BEST QUALITY BROOMS <br>
+<span>FOR EVERY NEED</span>
+</h1>
+
+<p>
+Premium quality cleaning brooms for homes, shops and offices.
+Strong, durable and eco-friendly products.
+</p>
+
+<a href="#products" class="hero-btn">
+<img src="logo.png">
+VIEW PRODUCTS
+</a>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="products" id="products">
+
+<div class="title">
+OUR PRODUCTS
+</div>
+
+<div class="product-grid">
+
+<!-- PRODUCT 1 -->
+
+<div class="card" onclick="orderNow('Village Broom','1.png')">
+
+<img src="1.png">
+
+<h3>Village Broom</h3>
+
+<div class="price-row">
+
+<div class="price">
+₹120
+<span class="old">₹170</span>
+</div>
+
+<div class="off">
+24% OFF
+</div>
+
+</div>
+
+<button class="order-btn">
+ORDER NOW
+</button>
+
+</div>
+
+<!-- PRODUCT 2 -->
+
+<div class="card" onclick="orderNow('Grass Broom','2.png')">
+
+<img src="2.png">
+
+<h3>Grass Broom</h3>
+
+<div class="price-row">
+
+<div class="price">
+₹140
+<span class="old">₹190</span>
+</div>
+
+<div class="off">
+20% OFF
+</div>
+
+</div>
+
+<button class="order-btn">
+ORDER NOW
+</button>
+
+</div>
+
+<!-- PRODUCT 3 -->
+
+<div class="card" onclick="orderNow('Floor Broom','3.png')">
+
+<img src="3.png">
+
+<h3>Floor Broom</h3>
+
+<div class="price-row">
+
+<div class="price">
+₹220
+<span class="old">₹280</span>
+</div>
+
+<div class="off">
+21% OFF
+</div>
+
+</div>
+
+<button class="order-btn">
+ORDER NOW
+</button>
+
+</div>
+
+<!-- PRODUCT 4 -->
+
+<div class="card" onclick="orderNow('Long Handle Broom','4.png')">
+
+<img src="4.png">
+
+<h3>Long Handle Broom</h3>
+
+<div class="price-row">
+
+<div class="price">
+₹260
+<span class="old">₹320</span>
+</div>
+
+<div class="off">
+18% OFF
+</div>
+
+</div>
+
+<button class="order-btn">
+ORDER NOW
+</button>
+
+</div>
+
+<!-- PRODUCT 5 -->
+
+<div class="card" onclick="orderNow('Plastic Broom','5.png')">
+
+<img src="5.png">
+
+<h3>Plastic Broom</h3>
+
+<div class="price-row">
+
+<div class="price">
+₹170
+<span class="old">₹220</span>
+</div>
+
+<div class="off">
+16% OFF
+</div>
+
+</div>
+
+<button class="order-btn">
+ORDER NOW
+</button>
+
+</div>
+
+<!-- PRODUCT 6 -->
+
+<div class="card" onclick="orderNow('Hard Cleaning Broom','6.png')">
+
+<img src="6.png">
+
+<h3>Hard Cleaning Broom</h3>
+
+<div class="price-row">
+
+<div class="price">
+₹200
+<span class="old">₹260</span>
+</div>
+
+<div class="off">
+19% OFF
+</div>
+
+</div>
+
+<button class="order-btn">
+ORDER NOW
+</button>
+
+</div>
+
+<!-- PRODUCT 7 -->
+
+<div class="card" onclick="orderNow('Premium Broom','7.png')">
+
+<img src="7.png">
+
+<h3>Premium Broom</h3>
+
+<div class="price-row">
+
+<div class="price">
+₹240
+<span class="old">₹300</span>
+</div>
+
+<div class="off">
+22% OFF
+</div>
+
+</div>
+
+<button class="order-btn">
+ORDER NOW
+</button>
+
+</div>
+
+<!-- PRODUCT 8 -->
+
+<div class="card" onclick="orderNow('Kuchahri Broom','8.png')">
+
+<img src="8.png">
+
+<h3>Kuchahri Broom</h3>
+
+<div class="price-row">
+
+<div class="price">
+₹130
+<span class="old">₹170</span>
+</div>
+
+<div class="off">
+18% OFF
+</div>
+
+</div>
+
+<button class="order-btn">
+ORDER NOW
+</button>
+
+</div>
+
+<!-- PRODUCT 9 -->
+
+<div class="card" onclick="orderNow('Coconut Broom','9.png')">
+
+<img src="9.png">
+
+<h3>Coconut Broom</h3>
+
+<div class="price-row">
+
+<div class="price">
+₹160
+<span class="old">₹220</span>
+</div>
+
+<div class="off">
+15% OFF
+</div>
+
+</div>
+
+<button class="order-btn">
+ORDER NOW
+</button>
+
+</div>
+
+<!-- PRODUCT 10 -->
+
+<div class="card" onclick="orderNow('Soft Broom','10.png')">
+
+<img src="10.png">
+
+<h3>Soft Broom</h3>
+
+<div class="price-row">
+
+<div class="price">
+₹180
+<span class="old">₹240</span>
+</div>
+
+<div class="off">
+20% OFF
+</div>
+
+</div>
+
+<button class="order-btn">
+ORDER NOW
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+<div class="about-box">
+
+<img src="about.png">
+
+<h2>ABOUT US</h2>
+
+<p>
+Nausaad Broom Center is a trusted manufacturer and supplier of premium quality brooms. We provide durable and eco-friendly cleaning products with best pricing and strong quality.
+</p>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+<h2>Nausaad Broom Center</h2>
+
+<div class="contact-row">
+
+<a href="tel:+918953352937" class="contact-box">
+
+<img src="call.png">
+
+<span>
++91 89533 52937
+</span>
+
+</a>
+
+<a href="https://wa.me/918953352937"
+target="_blank"
+class="contact-box">
+
+<img src="whatsapp.png">
+
+<span>
+WhatsApp Chat
+</span>
+
+</a>
+
+</div>
+
+<div class="location-row">
+
+<a href="https://maps.google.com/?q=Licati+Anantapur"
+target="_blank"
+class="location-box">
+
+<img src="maps.png">
+
+<span>
+Licati, Anantapur
+</span>
+
+</a>
+
+<a href="https://maps.google.com/?q=Parasrampur"
+target="_blank"
+class="location-box">
+
+<img src="maps.png">
+
+<span>
+Parasrampur
+</span>
+
+</a>
+
+</div>
+
+<br>
+
+<p>© 2026 All Rights Reserved</p>
+
+</footer>
+
+<script>
+
+function orderNow(product,image){
+
+let quantity = prompt("Enter Quantity (5 - 1000)");
+
+if(quantity == null || quantity == ""){
+return;
+}
+
+quantity = parseInt(quantity);
+
+if(isNaN(quantity) || quantity < 5 || quantity > 1000){
+
+alert("Please enter quantity between 5 and 1000");
+return;
+
+}
+
+let imageLink = window.location.origin + "/" + image;
+
+let message =
+"🛒 NEW ORDER \n\n" +
+
+"🧹 Product : " + product + "\n" +
+
+"📦 Quantity : " + quantity + "\n\n" +
+
+"🖼️ Product Image : " + imageLink;
+
+let whatsappURL =
+"https://wa.me/918953352937?text=" +
+encodeURIComponent(message);
+
+window.location.href = whatsappURL;
+
+}
+
+</script>
+
+</body>
+</html>
